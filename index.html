@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RishabhDashboard | Cinematic Hub & Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Universal Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #030305;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030305;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a3d;
+            border-radius: 4px;
+        }
+
+        /* Interactive Background Glow */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(111, 44, 248, 0.12) 0%, rgba(3, 3, 5, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+
+        /* Sections Layout */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        /* Typography & Entrance Animations */
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 30%, #a259ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        p {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            color: #94a3b8;
+            max-width: 650px;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+
+        section.active h1,
+        section.active p,
+        section.active .content-grid,
+        section.active .about-box,
+        section.active .gym-box,
+        section.active .social-container {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Primary CTA Buttons */
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, #6f2cf8, #a259ff);
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(111, 44, 248, 0.4);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section.active .btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(111, 44, 248, 0.6);
+        }
+
+        /* About / Journey Box */
+        .about-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            text-align: left;
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .about-item {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .about-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(162, 89, 255, 0.5);
+            background: rgba(162, 89, 255, 0.05);
+        }
+
+        .about-item h3 {
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .about-item p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 0;
+        }
+
+        /* Dedicated Gym & Fitness Section */
+        .gym-box {
+            background: linear-gradient(135deg, rgba(111, 44, 248, 0.08), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(162, 89, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            text-align: left;
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+
+        .gym-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gym-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .gym-item h4 {
+            color: #a259ff;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .gym-item p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 0;
+        }
+
+        .gym-ig-card {
+            margin-top: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(162, 89, 255, 0.3);
+            padding: 20px 25px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .gym-ig-info h4 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .gym-ig-info p {
+            color: #a259ff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0;
+        }
+
+        .gym-ig-btn {
+            background: linear-gradient(135deg, #6f2cf8, #a259ff);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+
+        .gym-ig-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Education Details Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 3, 5, 0.85);
+            backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: rgba(20, 20, 30, 0.95);
+            border: 1px solid rgba(162, 89, 255, 0.3);
+            border-radius: 24px;
+            padding: 35px;
+            max-width: 580px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: left;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-x-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .close-x-btn:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .edu-list-item {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .edu-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .edu-year {
+            font-size: 0.75rem;
+            color: #a259ff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .edu-degree {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+
+        .edu-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .cert-badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .cert-badge {
+            background: rgba(162, 89, 255, 0.1);
+            border: 1px solid rgba(162, 89, 255, 0.3);
+            color: #d8b4fe;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6f2cf8, #a259ff);
+            border: none;
+            color: white;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.02);
+        }
+
+        /* Featured Projects Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+        }
+
+        .post-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #a259ff;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .post-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .post-desc {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Social Matrix Hub */
+        .social-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 35px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+        }
+
+        .social-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 22px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(162, 89, 255, 0.5);
+        }
+
+        .social-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .social-handle {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+
+        .social-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: #a259ff;
+            border-color: #a259ff;
+        }
+
+        /* Floating Music Player Widget */
+        .music-widget {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(15, 15, 25, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .music-widget span {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .music-btn {
+            background: #a259ff;
+            border: none;
+            color: white;
+            padding: 5px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 700;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* 1. Floating Glassmorphic Top Navbar */
+        .top-navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 15, 25, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            padding: 8px 12px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 1000;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-link {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-link.active-nav {
+            color: #ffffff;
+            background: linear-gradient(135deg, #6f2cf8, #a259ff);
+            box-shadow: 0 4px 15px rgba(111, 44, 248, 0.45);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(15, 15, 25, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1002;
+        }
+
+        @media (max-width: 960px) {
+            .top-navbar {
+                top: 70px;
+                left: 20px;
+                right: 20px;
+                transform: none;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-radius: 20px;
+                padding: 12px;
+                display: none;
+            }
+            .top-navbar.open {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+        }
+
+        /* 2. Hero Status Pill & Live Typewriter Cursor */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(162, 89, 255, 0.12);
+            border: 1px solid rgba(162, 89, 255, 0.35);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #e9d5ff;
+            margin-bottom: 22px;
+            letter-spacing: 0.4px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.6; }
+        }
+
+        .typewriter-wrapper {
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            font-weight: 700;
+            color: #d8b4fe;
+            margin-top: 16px;
+            min-height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.3em;
+            background-color: #a259ff;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* 3. Fitness Progress Bars & Interactive Workout Split Tabs */
+        .fitness-stats-container {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .stat-bar-group {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 14px 18px;
+            border-radius: 14px;
+        }
+
+        .stat-bar-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .stat-bar-header span:last-child {
+            color: #a259ff;
+            font-weight: 700;
+        }
+
+        .stat-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6f2cf8, #a259ff);
+            border-radius: 10px;
+            transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 12px rgba(162, 89, 255, 0.6);
+        }
+
+        section.active .stat-fill[data-width="92%"] { width: 92%; }
+        section.active .stat-fill[data-width="96%"] { width: 96%; }
+        section.active .stat-fill[data-width="88%"] { width: 88%; }
+
+        .split-tabs-wrapper {
+            margin-top: 24px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .split-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .split-tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .split-tab-btn:hover {
+            border-color: #a259ff;
+            color: #ffffff;
+        }
+
+        .split-tab-btn.active-tab {
+            background: linear-gradient(135deg, #6f2cf8, #a259ff);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(111, 44, 248, 0.4);
+        }
+
+        .split-panel {
+            display: none;
+            animation: fadeInPanel 0.35s ease;
+        }
+
+        .split-panel.active-panel {
+            display: block;
+        }
+
+        @keyframes fadeInPanel {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .split-exercises {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .exercise-pill {
+            background: rgba(162, 89, 255, 0.12);
+            border: 1px solid rgba(162, 89, 255, 0.3);
+            color: #e9d5ff;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Interactive Fitness Lab (Macro Calculator & Workout Tracker) */
+        .fitness-lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .lab-card {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(162, 89, 255, 0.25);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .lab-card h4 {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lab-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .lab-input,
+        .lab-select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        .lab-input:focus,
+        .lab-select:focus {
+            border-color: #a259ff;
+        }
+
+        .lab-select option {
+            background: #14141e;
+            color: #ffffff;
+        }
+
+        .lab-action-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #6f2cf8, #a259ff);
+            border: none;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .lab-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(111, 44, 248, 0.45);
+        }
+
+        .macro-results-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .macro-pill-box {
+            background: rgba(162, 89, 255, 0.1);
+            border: 1px solid rgba(162, 89, 255, 0.25);
+            border-radius: 12px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        .macro-val {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .macro-lbl {
+            font-size: 0.68rem;
+            color: #c4b5fd;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .workout-log-list {
+            margin-top: 12px;
+            max-height: 155px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .workout-log-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+        }
+
+        .delete-log-btn {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+            border-radius: 8px;
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .delete-log-btn:hover {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        /* 4. Upgraded Project Cards with 3D Tilt & Tech Pills */
+        .post-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            border-radius: 22px;
+            padding: 28px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            border-color: rgba(162, 89, 255, 0.6);
+            box-shadow: 0 20px 45px rgba(111, 44, 248, 0.25);
+        }
+
+        .project-features-list {
+            margin-top: 14px;
+            padding-left: 18px;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        .project-features-list li {
+            margin-bottom: 6px;
+        }
+
+        .project-modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+
+        .project-modal-meta span strong {
+            color: #e9d5ff;
+        }
+
+        .tech-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 16px;
+        }
+
+        .tech-pill {
+            background: rgba(111, 44, 248, 0.15);
+            border: 1px solid rgba(162, 89, 255, 0.3);
+            color: #d8b4fe;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .project-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .project-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid rgba(162, 89, 255, 0.4);
+            background: rgba(162, 89, 255, 0.12);
+            color: #ffffff;
+            transition: all 0.25s ease;
+        }
+
+        .project-btn:hover {
+            background: linear-gradient(135deg, #6f2cf8, #a259ff);
+            border-color: transparent;
+        }
+
+        /* 5. Social Hub Copy & Share Controls + Toast Notification */
+        .social-actions-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .copy-icon-btn {
+            padding: 10px 14px;
+            background: rgba(162, 89, 255, 0.12);
+            border: 1px solid rgba(162, 89, 255, 0.35);
+            color: #e9d5ff;
+            font-weight: 600;
+            font-size: 0.82rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .copy-icon-btn:hover {
+            background: #a259ff;
+            color: #ffffff;
+        }
+
+        .share-dashboard-bar {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(162, 89, 255, 0.45);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            background: linear-gradient(135deg, #6f2cf8, #a259ff);
+            box-shadow: 0 10px 25px rgba(111, 44, 248, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: rgba(20, 20, 35, 0.95);
+            border: 1px solid #a259ff;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 15px 35px rgba(111, 44, 248, 0.45);
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            color: #94a3b8;
+        }
+
+        .scroll-indicator .arrow {
+            width: 12px;
+            height: 12px;
+            border-right: 2px solid #a259ff;
+            border-bottom: 2px solid #a259ff;
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+            40% { transform: translate(-50%, -8px); }
+            60% { transform: translate(-50%, -4px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mouse-tracking Ambient Glow -->
+    <div class="bg-glow" id="glow"></div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileNav()">☰ Menu</button>
+
+    <!-- 1. Floating Glassmorphic Top Navbar -->
+    <nav class="top-navbar" id="topNavbar">
+        <a href="#home" class="nav-link active-nav" data-section="home" onclick="closeMobileNav()">Home</a>
+        <a href="#about" class="nav-link" data-section="about" onclick="closeMobileNav()">Journey</a>
+        <a href="#fitness" class="nav-link" data-section="fitness" onclick="closeMobileNav()">Fitness</a>
+        <a href="#projects" class="nav-link" data-section="projects" onclick="closeMobileNav()">Projects</a>
+        <a href="#contact" class="nav-link" data-section="contact" onclick="closeMobileNav()">Connect</a>
+    </nav>
+
+    <!-- Floating Lo-Fi Music Widget -->
+    <div class="music-widget">
+        <span>🎵 Lo-Fi Vibe</span>
+        <button class="music-btn" id="musicToggle" onclick="toggleMusic()">Play</button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastMsg">✅ Copied to clipboard!</div>
+
+    <!-- Project Preview Modal Popup -->
+    <div class="modal-overlay" id="projectModal" onclick="checkProjectModalOutside(event)">
+        <div class="modal-content" id="projectModalBox">
+            <div class="modal-header">
+                <div class="modal-title" id="projModalTitle">🚀 Project Overview</div>
+                <button class="close-x-btn" onclick="closeProjectModal()">✕</button>
+            </div>
+            <div class="edu-year" id="projModalTag">ARCHITECTURE</div>
+            <div class="project-modal-meta" id="projModalMeta"></div>
+            <p id="projModalDesc" style="opacity: 1; transform: none; margin-top: 14px; font-size: 0.94rem; line-height: 1.6; color: #cbd5e1;"></p>
+            <div style="margin-top: 16px; font-size: 0.82rem; font-weight: 700; color: #a259ff; text-transform: uppercase; letter-spacing: 1px;">✨ Key Features</div>
+            <ul class="project-features-list" id="projModalFeatures"></ul>
+            <div style="margin-top: 16px; font-size: 0.82rem; font-weight: 700; color: #a259ff; text-transform: uppercase; letter-spacing: 1px;">🛠️ Tech Stack</div>
+            <div class="cert-badge-container" id="projModalStack" style="margin-top: 8px;"></div>
+            <div style="display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap;">
+                <button class="close-modal" id="projModalActionBtn" style="margin-top: 0; flex: 1; display: none;"></button>
+                <button class="close-modal" onclick="closeProjectModal()" style="margin-top: 0; flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">Close Info</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Audio Track -->
+    <audio id="bgMusic" loop>
+        <source src="https://commondatastorage.googleapis.com/codeskulptor-demos/ricochet_assets/soundtrack.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- Education Details Modal Popup -->
+    <div class="modal-overlay" id="eduModal" onclick="checkOutsideClick(event)">
+        <div class="modal-content" id="modalBox">
+            <div class="modal-header">
+                <div class="modal-title">🎓 Academic & Certification Timeline</div>
+                <button class="close-x-btn" onclick="closeEduModal()">✕</button>
+            </div>
+            
+            <div class="edu-list-item">
+                <div class="edu-year">Present (2026)</div>
+                <div class="edu-degree">B.Sc. in Computer Science (Third Year)</div>
+                <div class="edu-desc">Currently studying in the third year, focusing on advanced software development and system architecture.</div>
+            </div>
+
+            <div class="edu-list-item">
+                <div class="edu-year">2026</div>
+                <div class="edu-degree">B.Sc. in Computer Science (Second Year)</div>
+                <div class="edu-desc">Successfully completed second-year studies focusing on core programming and data structures.</div>
+            </div>
+
+            <div class="edu-list-item">
+                <div class="edu-year">2025</div>
+                <div class="edu-degree">B.Sc. in Computer Science (First Year)</div>
+                <div class="edu-desc">Completed foundational computer science theories and programming paradigms.</div>
+            </div>
+
+            <div class="edu-list-item">
+                <div class="edu-year">2024</div>
+                <div class="edu-degree">Higher Secondary (12th Class)</div>
+                <div class="edu-desc">Passed 12th class with core academic foundations.</div>
+            </div>
+
+            <div class="edu-list-item">
+                <div class="edu-year">2022</div>
+                <div class="edu-degree">Secondary School (10th Class)</div>
+                <div class="edu-desc">Passed 10th class establishing core analytical skills.</div>
+            </div>
+
+            <div class="edu-list-item" style="border-bottom: none;">
+                <div class="edu-year">Additional Certifications</div>
+                <div class="edu-degree">Professional Computer Certifications</div>
+                <div class="cert-badge-container">
+                    <span class="cert-badge">MS Office</span>
+                    <span class="cert-badge">Tally ERP 9.0</span>
+                    <span class="cert-badge">Adobe Photoshop</span>
+                </div>
+            </div>
+
+            <button class="close-modal" onclick="closeEduModal()">Close List</button>
+        </div>
+    </div>
+
+    <!-- Section 1: Intro -->
+    <section class="active" id="home">
+        <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Available for Projects &amp; Collabs</span>
+        </div>
+        <h1>RISHABH<br>PANDEY.</h1>
+        <div class="typewriter-wrapper">
+            <span id="typewriterText"></span><span class="typewriter-cursor"></span>
+        </div>
+        <p>Exploring the intersection of clean code, digital content, athletic discipline, and cinematic motion.</p>
+        <a href="#about" class="btn">Explore Journey ↓</a>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- Section 2: About Me / Journey -->
+    <section id="about">
+        <h1>THE<br>JOURNEY.</h1>
+        <p>A snapshot of academic background, technical skills, and active digital ventures.</p>
+        
+        <div class="about-box">
+            <h3 style="font-size: 1.3rem; color: #ffffff; margin-bottom: 10px;">⚡ Professional & Academic Profile</h3>
+            <p style="color: #94a3b8; margin-top: 0; line-height: 1.6;">Currently pursuing a Bachelor of Science in Computer Science (Third Year), blending theoretical computing with software development and content creation.</p>
+            
+            <div class="about-grid">
+                <!-- Clickable Education Card -->
+                <div class="about-item" onclick="openEduModal()">
+                    <h3>🎓 Education & Certs <span>🔍</span></h3>
+                    <p>10th (2022) to 3rd Year (2026) + MS Office, Tally, Photoshop — Click to view</p>
+                </div>
+                <div class="about-item">
+                    <h3>💻 Tech Stack</h3>
+                    <p>Flutter, Supabase, SQL, Git & Web Architecture</p>
+                </div>
+                <div class="about-item">
+                    <h3>📈 Content Hub</h3>
+                    <p>Short-form video creation & digital media strategy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Dedicated Gym & Fitness Section -->
+    <section id="fitness">
+        <h1>PHYSICAL<br>DISCIPLINE.</h1>
+        <p>Maintaining peak physical conditioning and vitality through structured athletic training.</p>
+
+        <div class="gym-box">
+            <h3 style="font-size: 1.3rem; color: #ffffff; margin-bottom: 10px;">💪 Athletic Conditioning & Physique</h3>
+            <p style="color: #94a3b8; margin-top: 0; line-height: 1.6;">Dedicated to consistent strength training, muscle hypertrophy, and enhancing overall endurance through regular gym regimens.</p>
+            
+            <div class="gym-grid">
+                <div class="gym-item">
+                    <h4>🏋️‍♂️ Core Focus</h4>
+                    <p>Upper body development & structural symmetry</p>
+                </div>
+                <div class="gym-item">
+                    <h4>⚡ Philosophy</h4>
+                    <p>Discipline, progressive overload, and physical stamina</p>
+                </div>
+                <div class="gym-item">
+                    <h4>🎯 Objective</h4>
+                    <p>Sustained athletic health and functional power</p>
+                </div>
+            </div>
+
+            <!-- Animated Fitness Progress Bars -->
+            <div class="fitness-stats-container">
+                <div class="stat-bar-group">
+                    <div class="stat-bar-header">
+                        <span>Strength &amp; Hypertrophy Focus</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="stat-track">
+                        <div class="stat-fill" data-width="92%"></div>
+                    </div>
+                </div>
+                <div class="stat-bar-group">
+                    <div class="stat-bar-header">
+                        <span>Consistency &amp; Weekly Discipline</span>
+                        <span>96%</span>
+                    </div>
+                    <div class="stat-track">
+                        <div class="stat-fill" data-width="96%"></div>
+                    </div>
+                </div>
+                <div class="stat-bar-group">
+                    <div class="stat-bar-header">
+                        <span>Functional Stamina &amp; Conditioning</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="stat-track">
+                        <div class="stat-fill" data-width="88%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Workout Split Tabs -->
+            <div class="split-tabs-wrapper">
+                <h4 style="color: #ffffff; font-size: 0.95rem; margin-bottom: 12px;">🔥 Weekly Training Split</h4>
+                <div class="split-tabs">
+                    <button class="split-tab-btn active-tab" onclick="switchSplit('push', this)">Push Day</button>
+                    <button class="split-tab-btn" onclick="switchSplit('pull', this)">Pull Day</button>
+                    <button class="split-tab-btn" onclick="switchSplit('legs', this)">Legs &amp; Core</button>
+                </div>
+
+                <div class="split-panel active-panel" id="split-push">
+                    <p style="color: #94a3b8; font-size: 0.88rem; margin-top: 0;">Chest, Front/Side Deltoids &amp; Triceps — Heavy compound pressing paired with controlled hypertrophy isolation.</p>
+                    <div class="split-exercises">
+                        <span class="exercise-pill">Incline Dumbbell Press</span>
+                        <span class="exercise-pill">Overhead Shoulder Press</span>
+                        <span class="exercise-pill">Cable Lateral Raises</span>
+                        <span class="exercise-pill">Tricep Rope Pushdowns</span>
+                    </div>
+                </div>
+
+                <div class="split-panel" id="split-pull">
+                    <p style="color: #94a3b8; font-size: 0.88rem; margin-top: 0;">Lat Width, Upper Back Thickness, Rear Delts &amp; Biceps — Full stretch and strict scapular retraction.</p>
+                    <div class="split-exercises">
+                        <span class="exercise-pill">Weighted Pull-Ups</span>
+                        <span class="exercise-pill">Barbell / T-Bar Rows</span>
+                        <span class="exercise-pill">Face Pulls</span>
+                        <span class="exercise-pill">Incline Dumbbell Curls</span>
+                    </div>
+                </div>
+
+                <div class="split-panel" id="split-legs">
+                    <p style="color: #94a3b8; font-size: 0.88rem; margin-top: 0;">Quads, Hamstrings, Calves &amp; Core Stability — Explosive lower-body power and abdominal endurance.</p>
+                    <div class="split-exercises">
+                        <span class="exercise-pill">Barbell Squats</span>
+                        <span class="exercise-pill">Romanian Deadlifts</span>
+                        <span class="exercise-pill">Leg Extensions</span>
+                        <span class="exercise-pill">Hanging Leg Raises</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Fitness Lab Program (Macro Calculator & Set Logger) -->
+            <div class="fitness-lab-grid">
+                <!-- Macro & Calorie Calculator -->
+                <div class="lab-card">
+                    <h4>⚡ Smart Macro &amp; Calorie Calculator</h4>
+                    <div class="lab-form-row">
+                        <input type="number" id="calcWeight" class="lab-input" placeholder="Weight (kg)" value="72" min="35" max="200">
+                        <input type="number" id="calcHeight" class="lab-input" placeholder="Height (cm)" value="175" min="120" max="230">
+                    </div>
+                    <div class="lab-form-row">
+                        <input type="number" id="calcAge" class="lab-input" placeholder="Age (yrs)" value="21" min="14" max="80">
+                        <select id="calcGoal" class="lab-select">
+                            <option value="bulk">Lean Bulk (+300 kcal)</option>
+                            <option value="maintain">Maintenance</option>
+                            <option value="cut">Fat Loss (-400 kcal)</option>
+                        </select>
+                    </div>
+                    <button class="lab-action-btn" onclick="calculateMacros()">Calculate Daily Macros</button>
+                    <div class="macro-results-grid" id="macroResults">
+                        <div class="macro-pill-box">
+                            <div class="macro-val" id="resCal">2,680</div>
+                            <div class="macro-lbl">kcal</div>
+                        </div>
+                        <div class="macro-pill-box">
+                            <div class="macro-val" id="resPro">158g</div>
+                            <div class="macro-lbl">Protein</div>
+                        </div>
+                        <div class="macro-pill-box">
+                            <div class="macro-val" id="resCarb">335g</div>
+                            <div class="macro-lbl">Carbs</div>
+                        </div>
+                        <div class="macro-pill-box">
+                            <div class="macro-val" id="resFat">74g</div>
+                            <div class="macro-lbl">Fats</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Workout Set & PR Logger -->
+                <div class="lab-card">
+                    <h4>🏋️ Live Session Set &amp; PR Logger</h4>
+                    <div class="lab-form-row">
+                        <input type="text" id="logExercise" class="lab-input" placeholder="Exercise (e.g. Bench Press)">
+                        <input type="text" id="logWeightReps" class="lab-input" placeholder="Load x Reps (e.g. 80kg x 8)">
+                    </div>
+                    <button class="lab-action-btn" onclick="addWorkoutLog()">+ Log Completed Set</button>
+                    <div class="workout-log-list" id="workoutLogList"></div>
+                </div>
+            </div>
+
+            <!-- Updated Fitness Instagram Card (@rishabhlifts.09) -->
+            <div class="gym-ig-card">
+                <div class="gym-ig-info">
+                    <h4>📸 Fitness & Training Content</h4>
+                    <p>@rishabhlifts.09</p>
+                </div>
+                <a href="https://instagram.com/rishabhlifts.09" target="_blank" rel="noopener noreferrer" class="gym-ig-btn">View Gym Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Projects -->
+    <section id="projects">
+        <h1>FEATURED<br>PROJECTS.</h1>
+        <p>Click any project card below to open full architecture details, features, and live tools.</p>
+        
+        <div class="content-grid">
+            <div class="post-card tilt-card" onclick="openProjectDetails('dorachat')">
+                <div>
+                    <span class="post-tag">Development</span>
+                    <div class="post-title">DoraChat Ecosystem</div>
+                    <div class="post-desc">Real-time messaging platform built with Flutter and Supabase featuring secure RLS policies and instant sync.</div>
+                    <div class="tech-pills">
+                        <span class="tech-pill">Flutter</span>
+                        <span class="tech-pill">Supabase</span>
+                        <span class="tech-pill">PostgreSQL</span>
+                    </div>
+                </div>
+                <div class="project-actions">
+                    <button class="project-btn" onclick="event.stopPropagation(); openProjectDetails('dorachat')">🔍 View Project Info</button>
+                </div>
+            </div>
+
+            <div class="post-card tilt-card" onclick="openProjectDetails('cyberpunk')">
+                <div>
+                    <span class="post-tag">Engineering</span>
+                    <div class="post-title">Cyberpunk UI Labs</div>
+                    <div class="post-desc">Experimenting with futuristic glassmorphism, smooth kinetic typography, and interactive motion design.</div>
+                    <div class="tech-pills">
+                        <span class="tech-pill">HTML5</span>
+                        <span class="tech-pill">CSS3 Glass</span>
+                        <span class="tech-pill">JavaScript</span>
+                    </div>
+                </div>
+                <div class="project-actions">
+                    <button class="project-btn" onclick="event.stopPropagation(); openProjectDetails('cyberpunk')">🔍 View Project Info</button>
+                </div>
+            </div>
+
+            <div class="post-card tilt-card" onclick="openProjectDetails('analytics')">
+                <div>
+                    <span class="post-tag">Data &amp; Web</span>
+                    <div class="post-title">Analytics Dashboard</div>
+                    <div class="post-desc">Interactive data visualization and personal command center built for tracking metrics and workflows.</div>
+                    <div class="tech-pills">
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">Streamlit</span>
+                        <span class="tech-pill">SQL</span>
+                    </div>
+                </div>
+                <div class="project-actions">
+                    <button class="project-btn" onclick="event.stopPropagation(); openProjectDetails('analytics')">🔍 View Project Info</button>
+                </div>
+            </div>
+
+            <div class="post-card tilt-card" onclick="openProjectDetails('fitnesslab')">
+                <div>
+                    <span class="post-tag">Fitness &amp; Logic</span>
+                    <div class="post-title">Rishabh Fitness Lab</div>
+                    <div class="post-desc">Built-in BMR/TDEE macro nutrition calculator and persistent local-storage workout PR &amp; set tracker.</div>
+                    <div class="tech-pills">
+                        <span class="tech-pill">BMR Engine</span>
+                        <span class="tech-pill">LocalStorage</span>
+                        <span class="tech-pill">JavaScript</span>
+                    </div>
+                </div>
+                <div class="project-actions">
+                    <button class="project-btn" onclick="event.stopPropagation(); openProjectDetails('fitnesslab')">🔍 View Project Info</button>
+                </div>
+            </div>
+
+            <div class="post-card tilt-card" onclick="openProjectDetails('safetychecker')">
+                <div>
+                    <span class="post-tag">Cybersecurity • Web Tool</span>
+                    <div class="post-title">Website Safety Checker</div>
+                    <div class="post-desc">URL security &amp; phishing analyzer that inspects HTTPS encryption, suspicious domain patterns, and link safety.</div>
+                    <div class="tech-pills">
+                        <span class="tech-pill">Cybersecurity</span>
+                        <span class="tech-pill">URL Parser</span>
+                        <span class="tech-pill">JavaScript</span>
+                    </div>
+                </div>
+                <div class="project-actions">
+                    <button class="project-btn" onclick="event.stopPropagation(); openProjectDetails('safetychecker')">🔍 View Info &amp; Scanner</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Website Safety Checker Modal -->
+    <div class="modal-overlay" id="safetyModal" onclick="checkSafetyModalOutside(event)">
+        <div class="modal-content" id="safetyModalBox">
+            <div class="modal-header">
+                <div class="modal-title">🛡️ Website Safety &amp; Phishing Checker</div>
+                <button class="close-x-btn" onclick="closeSafetyCheckerModal()">✕</button>
+            </div>
+            <div class="edu-year">REAL-TIME URL HEURISTIC SCANNER</div>
+            <p style="opacity: 1; transform: none; margin-top: 8px; font-size: 0.9rem; color: #94a3b8;">Enter any website link below to verify HTTPS protocol, suspicious keywords, IP-based phishing, and domain trustworthiness.</p>
+            <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="text" id="safetyUrlInput" class="lab-input" style="flex: 1; min-width: 200px;" placeholder="e.g. https://github.com or http://free-login-verify.xyz">
+                <button class="lab-action-btn" style="width: auto; margin-top: 0; padding: 10px 22px;" onclick="analyzeWebsiteSafety()">Scan URL</button>
+            </div>
+            <div id="safetyResultBox" style="display: none; margin-top: 18px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);"></div>
+            <button class="close-modal" onclick="closeSafetyCheckerModal()">Close Scanner</button>
+        </div>
+    </div>
+
+    <!-- Section 5: Social Hub -->
+    <section id="contact">
+        <h1>CONNECT &<br>COLLABORATE.</h1>
+        <p>Reach out directly across platforms or drop an email for professional inquiries.</p>
+        
+        <div class="social-container">
+            <div class="social-card">
+                <div class="social-name">💬 WhatsApp</div>
+                <div class="social-handle">+91 89609 97662</div>
+                <div class="social-actions-row">
+                    <a href="https://wa.me/918960997662" target="_blank" rel="noopener noreferrer" class="social-btn">Chat</a>
+                    <button class="copy-icon-btn" onclick="copyText('+91 89609 97662', 'Phone number copied!')">📋 Copy</button>
+                </div>
+            </div>
+
+            <!-- Updated Main Instagram Card (ig.riishabhh09) -->
+            <div class="social-card">
+                <div class="social-name">📸 Instagram</div>
+                <div class="social-handle">ig.riishabhh09</div>
+                <div class="social-actions-row">
+                    <a href="https://instagram.com/ig.riishabhh09" target="_blank" rel="noopener noreferrer" class="social-btn">Visit Profile</a>
+                </div>
+            </div>
+
+            <div class="social-card">
+                <div class="social-name">👻 Snapchat</div>
+                <div class="social-handle">rishabh_7341</div>
+                <div class="social-actions-row">
+                    <a href="https://www.snapchat.com/add/rishabh_7341" target="_blank" rel="noopener noreferrer" class="social-btn">Add on Snap</a>
+                </div>
+            </div>
+
+            <div class="social-card">
+                <div class="social-name">📧 Email</div>
+                <div class="social-handle">rishabhpandey7980@gmail.com</div>
+                <div class="social-actions-row">
+                    <a href="mailto:rishabhpandey7980@gmail.com" class="social-btn">Send Mail</a>
+                    <button class="copy-icon-btn" onclick="copyText('rishabhpandey7980@gmail.com', 'Email address copied!')">📋 Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="share-dashboard-bar">
+            <button class="share-btn" onclick="shareDashboard()">🔗 Share RishabhDashboard</button>
+        </div>
+    </section>
+
+    <script>
+        // 1. Mobile Navigation Toggle
+        function toggleMobileNav() {
+            document.getElementById('topNavbar').classList.toggle('open');
+        }
+
+        function closeMobileNav() {
+            document.getElementById('topNavbar').classList.remove('open');
+        }
+
+        // 2. Live Typewriter Effect in Hero Section
+        const roles = [
+            "Full-Stack & Flutter Developer",
+            "Fitness & Strength Athlete",
+            "Digital Creator & Visionary"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriterText');
+
+        function runTypewriter() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 85;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800; // Pause at end of word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(runTypewriter, speed);
+        }
+        runTypewriter();
+
+        // 3. Interactive Workout Split Tabs
+        function switchSplit(splitId, btnElement) {
+            document.querySelectorAll('.split-tab-btn').forEach(btn => btn.classList.remove('active-tab'));
+            document.querySelectorAll('.split-panel').forEach(panel => panel.classList.remove('active-panel'));
+            if (btnElement) btnElement.classList.add('active-tab');
+            const targetPanel = document.getElementById('split-' + splitId);
+            if (targetPanel) targetPanel.classList.add('active-panel');
+        }
+
+        // Smart Macro & Calorie Calculator (Mifflin-St Jeor)
+        function calculateMacros() {
+            const weight = parseFloat(document.getElementById('calcWeight').value) || 72;
+            const height = parseFloat(document.getElementById('calcHeight').value) || 175;
+            const age = parseFloat(document.getElementById('calcAge').value) || 21;
+            const goal = document.getElementById('calcGoal').value;
+
+            const bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            let tdee = Math.round(bmr * 1.55);
+
+            if (goal === 'bulk') tdee += 300;
+            if (goal === 'cut') tdee -= 400;
+
+            const protein = Math.round(weight * 2.2);
+            const fats = Math.round((tdee * 0.25) / 9);
+            const carbs = Math.max(50, Math.round((tdee - (protein * 4 + fats * 9)) / 4));
+
+            document.getElementById('resCal').innerText = tdee.toLocaleString();
+            document.getElementById('resPro').innerText = protein + 'g';
+            document.getElementById('resCarb').innerText = carbs + 'g';
+            document.getElementById('resFat').innerText = fats + 'g';
+            showToast('Daily macros updated!');
+        }
+
+        // Live Session Set & PR Logger with LocalStorage
+        let workoutLogs = JSON.parse(localStorage.getItem('rishabhWorkoutLogs')) || [
+            { id: 1, exercise: 'Incline DB Press', details: '35kg x 10 reps' },
+            { id: 2, exercise: 'Weighted Pull-Ups', details: '+15kg x 8 reps' }
+        ];
+
+        function renderWorkoutLogs() {
+            const listEl = document.getElementById('workoutLogList');
+            if (!listEl) return;
+            listEl.innerHTML = workoutLogs.map(item => `
+                <div class="workout-log-item">
+                    <span><strong>${item.exercise}</strong> — ${item.details}</span>
+                    <button class="delete-log-btn" onclick="deleteWorkoutLog(${item.id})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addWorkoutLog() {
+            const exInput = document.getElementById('logExercise');
+            const wrInput = document.getElementById('logWeightReps');
+            const exercise = exInput.value.trim();
+            const details = wrInput.value.trim();
+
+            if (!exercise || !details) {
+                showToast('Enter both exercise and load/reps!');
+                return;
+            }
+
+            workoutLogs.unshift({ id: Date.now(), exercise, details });
+            localStorage.setItem('rishabhWorkoutLogs', JSON.stringify(workoutLogs));
+            exInput.value = '';
+            wrInput.value = '';
+            renderWorkoutLogs();
+            showToast('Set logged to session!');
+        }
+
+        function deleteWorkoutLog(id) {
+            workoutLogs = workoutLogs.filter(item => item.id !== id);
+            localStorage.setItem('rishabhWorkoutLogs', JSON.stringify(workoutLogs));
+            renderWorkoutLogs();
+        }
+
+        renderWorkoutLogs();
+
+        // 4. Rich Project Info Catalog & Modal
+        const projectCatalog = {
+            dorachat: {
+                title: 'DoraChat Ecosystem',
+                tag: 'FULL-STACK MOBILE MESSAGING',
+                status: 'Active Build',
+                role: 'Lead Developer',
+                desc: 'DoraChat is a real-time encrypted messaging application engineered with Flutter and Supabase. Designed for instant communication with strict database-level access control.',
+                features: [
+                    'Real-time WebSocket message streaming with zero-latency delivery',
+                    'PostgreSQL Row-Level Security (RLS) policies for private user chats',
+                    'Clean modular state management and responsive mobile-first UI'
+                ],
+                stack: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL RLS'],
+                actionLabel: null
+            },
+            cyberpunk: {
+                title: 'Cyberpunk UI Labs',
+                tag: 'INTERACTIVE MOTION & UI SYSTEM',
+                status: 'Live Showcase',
+                role: 'UI/UX Engineer',
+                desc: 'A futuristic design engineering playground focused on dark-mode glassmorphism, GPU-accelerated scroll animations, ambient cursor glow tracking, and fluid layouts.',
+                features: [
+                    'Multi-layered backdrop-filter glassmorphism with neon purple depth',
+                    '3D perspective mouse-tilt cards and IntersectionObserver reveals',
+                    'Zero-dependency responsive architecture optimized for mobile & desktop'
+                ],
+                stack: ['HTML5', 'Modern CSS3', 'Vanilla JavaScript', 'UI Motion'],
+                actionLabel: null
+            },
+            analytics: {
+                title: 'Analytics Dashboard',
+                tag: 'DATA VISUALIZATION & COMMAND HUB',
+                status: 'Completed',
+                role: 'Data & Python Developer',
+                desc: 'An interactive Python and Streamlit command center engineered to aggregate, filter, and visualize key performance metrics with clean dark-themed charts.',
+                features: [
+                    'Dynamic SQL query filtering and real-time KPI metric cards',
+                    'Interactive visual charts for trend analysis and productivity tracking',
+                    'Automated summary reporting with clean exportable views'
+                ],
+                stack: ['Python', 'Streamlit', 'SQL', 'Data Visualization'],
+                actionLabel: null
+            },
+            fitnesslab: {
+                title: 'Rishabh Fitness Lab',
+                tag: 'NUTRITION & WORKOUT TRACKING ENGINE',
+                status: 'Live Inside Dashboard',
+                role: 'Creator & Athlete',
+                desc: 'An integrated fitness utility built directly into RishabhDashboard that computes personalized daily calorie & macro targets and logs gym sets in real time.',
+                features: [
+                    'Mifflin-St Jeor BMR & TDEE macro calculator (Lean Bulk, Maintain, Cut)',
+                    'Persistent LocalStorage workout PR & set logger across browser sessions',
+                    'Interactive Push / Pull / Legs weekly training split breakdown'
+                ],
+                stack: ['JavaScript ES6', 'Mifflin-St Jeor Formula', 'LocalStorage API'],
+                actionLabel: '🏋️ Open Fitness Lab',
+                actionFn: () => {
+                    closeProjectModal();
+                    document.getElementById('fitness').scrollIntoView({ behavior: 'smooth' });
+                }
+            },
+            safetychecker: {
+                title: 'Website Safety Checker',
+                tag: 'CYBERSECURITY & PHISHING URL ANALYZER',
+                status: 'Live Interactive Tool',
+                role: 'Security Tool Developer',
+                desc: 'A browser-based URL heuristic scanner that evaluates any web link for HTTPS encryption, raw IP masking, deceptive "@" redirects, and high-risk phishing domains.',
+                features: [
+                    'Instant HTTPS vs unencrypted HTTP protocol verification',
+                    'Detects raw IP-address URLs, "@" credential masking, and suspicious TLDs',
+                    'Flags common phishing keywords before you open unknown links'
+                ],
+                stack: ['Cybersecurity Heuristics', 'URL Parser API', 'JavaScript'],
+                actionLabel: '🛡️ Launch URL Scanner',
+                actionFn: () => {
+                    closeProjectModal();
+                    openSafetyCheckerModal();
+                }
+            }
+        };
+
+        function openProjectDetails(projectKey) {
+            const proj = projectCatalog[projectKey];
+            if (!proj) return;
+
+            document.getElementById('projModalTitle').innerText = '🚀 ' + proj.title;
+            document.getElementById('projModalTag').innerText = proj.tag;
+            document.getElementById('projModalMeta').innerHTML = `
+                <span><strong>Status:</strong> ${proj.status}</span>
+                <span>•</span>
+                <span><strong>Role:</strong> ${proj.role}</span>
+            `;
+            document.getElementById('projModalDesc').innerText = proj.desc;
+            document.getElementById('projModalFeatures').innerHTML = proj.features.map(f => `<li>${f}</li>`).join('');
+            document.getElementById('projModalStack').innerHTML = proj.stack.map(item => `<span class="cert-badge">${item}</span>`).join('');
+
+            const actionBtn = document.getElementById('projModalActionBtn');
+            if (proj.actionLabel && proj.actionFn) {
+                actionBtn.style.display = 'inline-block';
+                actionBtn.innerText = proj.actionLabel;
+                actionBtn.onclick = proj.actionFn;
+            } else {
+                actionBtn.style.display = 'none';
+                actionBtn.onclick = null;
+            }
+
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        function checkProjectModalOutside(event) {
+            const box = document.getElementById('projectModalBox');
+            if (!box.contains(event.target)) {
+                closeProjectModal();
+            }
+        }
+
+        // Website Safety Checker Modal & Heuristic Scanner
+        function openSafetyCheckerModal() {
+            document.getElementById('safetyModal').classList.add('active');
+        }
+
+        function closeSafetyCheckerModal() {
+            document.getElementById('safetyModal').classList.remove('active');
+        }
+
+        function checkSafetyModalOutside(event) {
+            const box = document.getElementById('safetyModalBox');
+            if (!box.contains(event.target)) {
+                closeSafetyCheckerModal();
+            }
+        }
+
+        function analyzeWebsiteSafety() {
+            const rawUrl = document.getElementById('safetyUrlInput').value.trim();
+            const resultBox = document.getElementById('safetyResultBox');
+
+            if (!rawUrl) {
+                showToast('Please enter a website URL first!');
+                return;
+            }
+
+            let normalized = rawUrl.startsWith('http://') || rawUrl.startsWith('https://') ? rawUrl : 'https://' + rawUrl;
+            let parsed;
+            try {
+                parsed = new URL(normalized);
+            } catch (e) {
+                resultBox.style.display = 'block';
+                resultBox.style.borderColor = '#ef4444';
+                resultBox.innerHTML = `<div style="color:#f87171; font-weight:700;">❌ Invalid URL Format</div><div style="color:#94a3b8; font-size:0.85rem; margin-top:4px;">Please enter a valid web address like <code>https://example.com</code>.</div>`;
+                return;
+            }
+
+            const warnings = [];
+            if (rawUrl.startsWith('http://')) {
+                warnings.push('Uses unencrypted HTTP instead of HTTPS.');
+            }
+            if (/^\d{1,3}(\.\d{1,3}){3}$/.test(parsed.hostname)) {
+                warnings.push('Uses a raw IP address instead of a registered domain name.');
+            }
+            if (rawUrl.includes('@')) {
+                warnings.push('Contains "@" symbol often used to mask real destination domains.');
+            }
+            const riskyKeywords = ['free-gift', 'login-verify', 'update-bank', 'claim-prize', 'password-reset-urgent'];
+            if (riskyKeywords.some(kw => normalized.toLowerCase().includes(kw))) {
+                warnings.push('Contains high-risk phishing keywords in the URL path.');
+            }
+            const riskyTlds = ['.tk', '.ml', '.ga', '.cf', '.gq', '.xyz', '.top'];
+            if (riskyTlds.some(tld => parsed.hostname.endsWith(tld))) {
+                warnings.push('Uses a high-risk top-level domain often abused for spam/phishing.');
+            }
+
+            resultBox.style.display = 'block';
+            if (warnings.length === 0) {
+                resultBox.style.borderColor = '#22c55e';
+                resultBox.innerHTML = `
+                    <div style="color:#4ade80; font-weight:700; font-size:1rem;">✅ Website Looks Safe (${parsed.hostname})</div>
+                    <div style="color:#cbd5e1; font-size:0.85rem; margin-top:6px;">• HTTPS encryption protocol detected<br>• Clean domain structure with no phishing patterns</div>
+                `;
+            } else {
+                resultBox.style.borderColor = '#f59e0b';
+                resultBox.innerHTML = `
+                    <div style="color:#fbbf24; font-weight:700; font-size:1rem;">⚠️ Caution Advised (${parsed.hostname})</div>
+                    <div style="color:#cbd5e1; font-size:0.85rem; margin-top:6px;">${warnings.map(w => '• ' + w).join('<br>')}</div>
+                `;
+            }
+        }
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -6;
+                const rotateY = ((x - centerX) / centerX) * 6;
+                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+        });
+
+        // 5. One-Click Copy & Share with Toast Notification
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toastMsg');
+            toast.innerText = '✅ ' + message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function copyText(text, successMessage) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(successMessage);
+        }
+
+        function shareDashboard() {
+            const shareUrl = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'RishabhDashboard | Cinematic Hub & Fitness',
+                    text: 'Check out Rishabh Pandey’s Developer & Fitness Hub!',
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                copyText(shareUrl, 'Dashboard link copied to clipboard!');
+            }
+        }
+
+        // Modal Open & Close Functions
+        function openEduModal() {
+            document.getElementById('eduModal').classList.add('active');
+        }
+
+        function closeEduModal() {
+            document.getElementById('eduModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside the modal box
+        function checkOutsideClick(event) {
+            const modalBox = document.getElementById('modalBox');
+            if (!modalBox.contains(event.target)) {
+                closeEduModal();
+            }
+        }
+
+        // Music Player Toggle with error handling for autoplay policies
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicToggle');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            try {
+                if (isPlaying) {
+                    music.pause();
+                    musicBtn.innerText = 'Play';
+                    musicBtn.style.background = '#a259ff';
+                    isPlaying = false;
+                } else {
+                    const playPromise = music.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(() => {
+                            musicBtn.innerText = 'Pause';
+                            musicBtn.style.background = '#ef4444';
+                            isPlaying = true;
+                        }).catch(err => {
+                            console.warn('Audio playback prevented:', err);
+                        });
+                    }
+                }
+            } catch (error) {
+                console.warn('Audio toggle error:', error);
+            }
+        }
+
+        // Scroll Animation Observer & Active Navbar Highlight
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const observerOptions = { root: null, threshold: 0.35 };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active-nav', link.getAttribute('data-section') === id);
+                    });
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Interactive Mouse & Touch Glow
+        const glow = document.getElementById('glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = `${e.clientX}px`;
+            glow.style.top = `${e.clientY}px`;
+        });
+    </script>
+
+</body>
+</html>
